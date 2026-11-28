@@ -1,50 +1,43 @@
+
 import React from "react";
 
 const AddressSection = () => {
   return (
     <div className="py-20 bg-[#f9f9f9]">
-      <div className="container mx-auto grid grid-cols-1 md:grid-cols-2 gap-10 items-center text-lg">
-        {/* LEFT SIDE - Addresses */}
-        <div className="space-y-10">
-          {/* Systel Computer Centre */}
-          <div>
-            <a href="#Home" className="font-bold text-2xl">
-              Systel Computer Centre
-            </a>
-            <br />
-            📍 Mangaldas Park, Near State Bank, A/P Navapur, 425418
-            <br />
-            ✉️ 31210011@mkcl.org
-            <br />
-            📞 9890502843
-          </div>
+      <div className="container mx-auto flex flex-col items-center gap-8 text-lg px-4">
 
-          {/* Systel Digital Hub */}
-          <div>
-            <a href="#Home" className="font-bold text-2xl">
-              Systel Digital Hub
-            </a>
-            <br />
-            📍 Shanti Nagar, Near Vanita School, College Road, 425418
-            <br />
-            ✉️ 31210099@mkcl.org
-            <br />
-            📞 9923181557
-          </div>
+        {/* ADDRESS - CENTER */}
+        <div className="space-y-2 text-center">
+          <a href="#Home" className="font-bold text-2xl">
+            Systel Computer Centre
+          </a>
+
+          <p>
+            📍 Shanti Nagar, Near Vanita School,
+            College Road, 425418
+          </p>
+
+          <p>✉️ 31210099@mkcl.org</p>
+
+          <p>📞 9923181557</p>
         </div>
 
-        {/* RIGHT SIDE - Map */}
-        <div className="w-full h-[400px]">
+        {/* GOOGLE MAP - CENTER */}
+        <div className="w-full max-w-3xl h-[350px] rounded-xl overflow-hidden shadow-md mx-auto">
+
           <iframe
-            title="Systel Combined Locations"
-            src="https://www.google.com/maps/d/embed?mid=1bSXWsqsBwdZT8DF60GaZE3oZOYcL1d0"
+            title="Systel Computer Centre"
+            src="https://maps.google.com/maps?q=Systel%20Computer%20Centre%2C%20Mangaldas%20Park%2C%20Near%20State%20Bank%2C%20College%20Road%2C%20Navapur%2C%20Maharashtra%20425418&z=17&output=embed"
             width="100%"
             height="100%"
-            style={{ border: 0, borderRadius: "10px" }}
-            allowFullScreen=""
+            style={{ border: 0 }}
+            allowFullScreen
             loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
           ></iframe>
+
         </div>
+
       </div>
     </div>
   );
