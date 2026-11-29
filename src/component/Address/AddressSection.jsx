@@ -1,29 +1,47 @@
 
 import React from "react";
+import { FaMapMarkerAlt, FaPhoneAlt, FaEnvelope } from "react-icons/fa";
 
 const AddressSection = () => {
   return (
-    <div className="py-20 bg-[#f9f9f9]">
-      <div className="container mx-auto flex flex-col items-center gap-8 text-lg px-4">
+    <section
+      id="Contact"
+      className="bg-[#101c35] text-white py-12"
+    >
+      <div className="container mx-auto px-4 flex flex-col items-center text-center">
 
-        {/* ADDRESS - CENTER */}
-        <div className="space-y-2 text-center">
-          <a href="#Home" className="font-bold text-2xl">
+        
+
+        {/* Address Details */}
+        <div className="space-y-3 text-gray-300 text-sm md:text-base">
+
+          <h3 className="text-lg md:text-xl font-bold text-white">
             Systel Computer Centre
-          </a>
+          </h3>
 
-          <p>
-            📍 Shanti Nagar, Near Vanita School,
-            College Road, 425418
+          <p className="flex items-center justify-center gap-2">
+            <FaMapMarkerAlt className="text-blue-400 shrink-0" />
+            Shanti Nagar, Near Vanita School, College Road, 425418
           </p>
 
-          <p>✉️ 31210099@mkcl.org</p>
+          <p className="flex items-center justify-center gap-2">
+            <FaPhoneAlt className="text-blue-400 shrink-0" />
+            <a href="tel:+919923181557" className="hover:text-blue-400">
+              +91 99231 81557
+            </a>
+          </p>
 
-          <p>📞 9923181557</p>
+          <p className="flex items-center justify-center gap-2">
+            <FaEnvelope className="text-blue-400 shrink-0" />
+            <a href="mailto:31210099@mkcl.org" className="hover:text-blue-400">
+              31210099@mkcl.org
+            </a>
+          </p>
+
         </div>
 
-        {/* GOOGLE MAP - CENTER */}
-        <div className="w-full max-w-3xl h-[350px] rounded-xl overflow-hidden shadow-md mx-auto">
+        {/* Google Map */}
+        <div className="w-full max-w-2xl h-[250px] mt-7 rounded-xl overflow-hidden shadow-lg border border-white/10">
 
           <iframe
             title="Systel Computer Centre"
@@ -39,7 +57,7 @@ const AddressSection = () => {
         </div>
 
       </div>
-    </div>
+    </section>
   );
 };
 

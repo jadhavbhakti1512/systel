@@ -15,7 +15,6 @@ import webDesigning from "../../assets/webDesigning.jpg";
 import computerTyping from "../../assets/computerTyping.jpg";
 
 const programs = [
-  // Existing 4 Courses
   {
     title: "MS-CIT",
     image: MSCIT,
@@ -36,8 +35,6 @@ const programs = [
     image: DeepPng,
     link: "https://www.mkcl.org/#/solutions/deep",
   },
-
-  // Additional 7 Courses
   {
     title: "ADVANCED EXCEL",
     image: excel,
@@ -90,31 +87,33 @@ const SlideLeft = (delay) => ({
 
 const Services = () => {
   return (
-    <section id="Courses" className="bg-[#f9fafb]">
-
+    <section
+      id="Courses"
+      className="bg-gradient-to-br from-[#101c35] via-[#172b4d] to-[#101c35] overflow-hidden"
+    >
       <div className="container mx-auto px-4 py-16">
 
         {/* Section Heading */}
         <div className="text-center mb-12">
 
-          <p className="text-sm font-semibold tracking-widest text-blue-600 uppercase mb-3">
+          <p className="text-sm font-semibold tracking-[3px] text-blue-400 uppercase mb-3">
             Learn • Grow • Succeed
           </p>
 
-          <h1 className="text-3xl md:text-4xl font-bold text-gray-900 pb-4">
-            Courses in Demand
+          <h1 className="text-3xl md:text-4xl font-bold text-white pb-4">
+            Courses in <span className="text-blue-400">Demand</span>
           </h1>
 
-          <p className="text-gray-600 text-base max-w-2xl mx-auto">
+          <p className="text-gray-300 text-base max-w-2xl mx-auto">
             Explore our professional courses and upgrade your skills
             to build a successful career.
           </p>
 
-          <div className="w-20 h-1 bg-blue-600 mx-auto mt-5 rounded-full"></div>
+          <div className="w-20 h-1 bg-blue-500 mx-auto mt-5 rounded-full"></div>
 
         </div>
 
-        {/* 11 Course Cards */}
+        {/* Course Cards */}
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-5 md:gap-7">
 
           {programs.map((program, index) => (
@@ -132,47 +131,44 @@ const Services = () => {
                 initial="initial"
                 whileInView="animate"
                 viewport={{ once: true }}
-                className="group bg-white border border-gray-100 rounded-2xl
+                className="group bg-white border border-white/10 rounded-2xl
                 flex flex-col items-center text-center
                 h-[255px] w-full p-4
-                shadow-sm hover:shadow-xl
+                shadow-lg shadow-black/20
+                hover:shadow-2xl hover:shadow-blue-950/40
                 hover:-translate-y-2
                 transition-all duration-300"
               >
 
-                {/* Image / Icon Area */}
-                <div className="w-full h-[155px] flex items-center justify-center
-                bg-[#f4f7fc] rounded-xl mb-4 overflow-hidden
-                group-hover:bg-blue-50 transition-colors duration-300">
+                {/* Image Area */}
+                <div
+                  className="w-full h-[155px] flex items-center justify-center
+                  bg-gradient-to-br from-[#eaf2ff] to-[#dbeafe]
+                  rounded-xl mb-4 overflow-hidden
+                  border border-blue-100
+                  group-hover:from-blue-100 group-hover:to-sky-100
+                  transition-all duration-300"
+                >
 
-                  {program.image ? (
-
-                    <img
-                      src={program.image}
-                      alt={program.title}
-                      loading="lazy"
-                      className="w-full h-full object-contain p-3"
-                    />
-
-                  ) : (
-
-                    <span className="text-6xl group-hover:scale-110 transition-transform duration-300">
-                      {program.icon}
-                    </span>
-
-                  )}
+                  <img
+                    src={program.image}
+                    alt={program.title}
+                    loading="lazy"
+                    className="w-full h-full object-contain p-3
+                    group-hover:scale-105 transition-transform duration-500"
+                  />
 
                 </div>
 
                 {/* Course Title */}
                 <div className="flex-1 flex items-center justify-center w-full px-1">
 
-                  <h2 className="text-sm md:text-base font-bold
-                  text-gray-700 leading-5 text-center
-                  group-hover:text-blue-600 transition-colors duration-300">
-
+                  <h2
+                    className="text-sm md:text-base font-bold
+                    text-[#263957] leading-5 text-center
+                    group-hover:text-blue-600 transition-colors duration-300"
+                  >
                     {program.title}
-
                   </h2>
 
                 </div>
@@ -188,14 +184,13 @@ const Services = () => {
         {/* Bottom Text */}
         <div className="text-center mt-12">
 
-          <p className="text-gray-500 text-sm">
+          <p className="text-gray-300 text-sm">
             Start learning today and take the next step towards your career!
           </p>
 
         </div>
 
       </div>
-
     </section>
   );
 };
