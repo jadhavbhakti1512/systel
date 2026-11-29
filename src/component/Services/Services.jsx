@@ -6,65 +6,121 @@ import MSCIT from "../../assets/MSCIT.png";
 import klic from "../../assets/klic.webp";
 import iLike from "../../assets/ilike.webp";
 import DeepPng from "../../assets/deep.webp";
+import excel from "../../assets/excel.jpg";
+import cProgramming from "../../assets/cprogramming.jpg";
+import graphicDesigning from "../../assets/graphicDesigning.jpg";
+import python from "../../assets/python.jpg";
+import videoEditing from "../../assets/videoEditing.jpg";
+import webDesigning from "../../assets/webDesigning.jpg";
+import computerTyping from "../../assets/computerTyping.jpg";
 
 const programs = [
+  // Existing 4 Courses
   {
-    title: "DIGITAL LITERACY",
+    title: "MS-CIT",
     image: MSCIT,
-    delay: 0.2,
-    link: "https://www.mkcl.org/#/courses/ms-cit"
+    link: "https://www.mkcl.org/#/courses/ms-cit",
   },
   {
-    title: "KNOWLEDGE LIT CAREERS",
+    title: "KLiC Diploma",
     image: klic,
-    delay: 0.3,
-    link: "https://www.mkcl.org/#/courses"
+    link: "https://www.mkcl.org/#/courses",
   },
   {
-    title: "KNOWLEDGE EMPOWERMENT",
+    title: "Digital Marketing",
     image: iLike,
-    delay: 0.4,
-    link: "https://www.mkcl.org/#/solutions/ilike"
+    link: "https://www.mkcl.org/#/solutions/ilike",
   },
   {
-    title: "DIGITAL EMPLOYABILITY",
+    title: "Tally",
     image: DeepPng,
-    delay: 0.5,
-    link: "https://www.mkcl.org/#/solutions/deep"
+    link: "https://www.mkcl.org/#/solutions/deep",
+  },
+
+  // Additional 7 Courses
+  {
+    title: "ADVANCED EXCEL",
+    image: excel,
+    link: "https://www.mkcl.org/courses/",
+  },
+  {
+    title: "C Programming",
+    image: cProgramming,
+    link: "https://www.mkcl.org/courses/",
+  },
+  {
+    title: "Graphic Designing",
+    image: graphicDesigning,
+    link: "https://www.mkcl.org/courses/",
+  },
+  {
+    title: "Python Programming",
+    image: python,
+    link: "https://www.mkcl.org/courses/",
+  },
+  {
+    title: "Video Editing",
+    image: videoEditing,
+    link: "https://www.mkcl.org/courses/",
+  },
+  {
+    title: "Web Designing",
+    image: webDesigning,
+    link: "https://www.mkcl.org/courses/",
+  },
+  {
+    title: "Computer Typing",
+    image: computerTyping,
+    link: "https://www.mkcl.org/courses/",
   },
 ];
 
 const SlideLeft = (delay) => ({
-  initial: { opacity: 0, x: 50 },
+  initial: { opacity: 0, y: 35 },
   animate: {
     opacity: 1,
-    x: 0,
+    y: 0,
     transition: {
-      duration: 0.3,
+      duration: 0.5,
       delay,
-      ease: "easeInOut",
+      ease: "easeOut",
     },
   },
 });
 
 const Services = () => {
   return (
-    <section id="Courses" className="bg-white">
-      <div className="container pb-14 pt-16 mx-auto px-4">
+    <section id="Courses" className="bg-[#f9fafb]">
 
-        <h1 className="text-4xl font-bold text-left pb-3">
-          Courses in Demand
-        </h1>
+      <div className="container mx-auto px-4 py-16">
 
-        <p className="text-gray-800 pb-10">
-          Stand out by taking up courses to skill, reskill and upskill.
-        </p>
+        {/* Section Heading */}
+        <div className="text-center mb-12">
 
-        <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-4 gap-6">
+          <p className="text-sm font-semibold tracking-widest text-blue-600 uppercase mb-3">
+            Learn • Grow • Succeed
+          </p>
+
+          <h1 className="text-3xl md:text-4xl font-bold text-gray-900 pb-4">
+            Courses in Demand
+          </h1>
+
+          <p className="text-gray-600 text-base max-w-2xl mx-auto">
+            Explore our professional courses and upgrade your skills
+            to build a successful career.
+          </p>
+
+          <div className="w-20 h-1 bg-blue-600 mx-auto mt-5 rounded-full"></div>
+
+        </div>
+
+        {/* 11 Course Cards */}
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-5 md:gap-7">
 
           {programs.map((program, index) => (
+
             <a
-              key={index}
+              key={program.title}
               href={program.link}
               target="_blank"
               rel="noopener noreferrer"
@@ -72,37 +128,74 @@ const Services = () => {
             >
 
               <motion.div
-                variants={SlideLeft(program.delay)}
+                variants={SlideLeft(index * 0.06)}
                 initial="initial"
                 whileInView="animate"
                 viewport={{ once: true }}
-                className="bg-[#f4f4f4] rounded-2xl flex flex-col items-center justify-between text-center p-5 h-[280px] w-full hover:bg-white hover:shadow-2xl hover:scale-105 transition-all duration-300"
+                className="group bg-white border border-gray-100 rounded-2xl
+                flex flex-col items-center text-center
+                h-[255px] w-full p-4
+                shadow-sm hover:shadow-xl
+                hover:-translate-y-2
+                transition-all duration-300"
               >
 
-                {/* Course Image */}
-                <div className="w-full h-[170px] flex items-center justify-center">
-                  <img
-                    src={program.image}
-                    alt={program.title}
-                    loading="lazy"
-                    className="w-full h-full object-contain"
-                  />
+                {/* Image / Icon Area */}
+                <div className="w-full h-[155px] flex items-center justify-center
+                bg-[#f4f7fc] rounded-xl mb-4 overflow-hidden
+                group-hover:bg-blue-50 transition-colors duration-300">
+
+                  {program.image ? (
+
+                    <img
+                      src={program.image}
+                      alt={program.title}
+                      loading="lazy"
+                      className="w-full h-full object-contain p-3"
+                    />
+
+                  ) : (
+
+                    <span className="text-6xl group-hover:scale-110 transition-transform duration-300">
+                      {program.icon}
+                    </span>
+
+                  )}
+
                 </div>
 
                 {/* Course Title */}
-                <div className="h-[60px] flex items-center justify-center">
-                  <h2 className="text-base font-semibold text-gray-700 leading-6 text-center">
+                <div className="flex-1 flex items-center justify-center w-full px-1">
+
+                  <h2 className="text-sm md:text-base font-bold
+                  text-gray-700 leading-5 text-center
+                  group-hover:text-blue-600 transition-colors duration-300">
+
                     {program.title}
+
                   </h2>
+
                 </div>
 
               </motion.div>
 
             </a>
+
           ))}
 
         </div>
+
+        {/* Bottom Text */}
+        <div className="text-center mt-12">
+
+          <p className="text-gray-500 text-sm">
+            Start learning today and take the next step towards your career!
+          </p>
+
+        </div>
+
       </div>
+
     </section>
   );
 };
