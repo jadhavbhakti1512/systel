@@ -1,6 +1,7 @@
 
 import React from "react";
 import { motion } from "framer-motion";
+import { useLanguage } from "../../context/LanguageContext";
 
 import MSCIT from "../../assets/MSCIT.png";
 import klic from "../../assets/klic.webp";
@@ -86,6 +87,32 @@ const SlideLeft = (delay) => ({
 });
 
 const Services = () => {
+  const { language } = useLanguage();
+  const isMarathi = language === "mr";
+
+  const text = {
+    en: {
+      tagline: "Learn • Grow • Succeed",
+      heading: "Courses in",
+      highlight: "Demand",
+      description:
+        "Explore our professional courses and upgrade your skills to build a successful career.",
+      bottom:
+        "Start learning today and take the next step towards your career!",
+    },
+    mr: {
+      tagline: "शिका • प्रगती करा • यशस्वी व्हा",
+      heading: "मागणी असलेले",
+      highlight: "अभ्यासक्रम",
+      description:
+        "आमचे व्यावसायिक अभ्यासक्रम शिका आणि तुमची कौशल्ये विकसित करून यशस्वी करिअर घडवा.",
+      bottom:
+        "आजच शिकायला सुरुवात करा आणि तुमच्या करिअरच्या दिशेने पुढचे पाऊल टाका!",
+    },
+  };
+
+  const t = isMarathi ? text.mr : text.en;
+
   return (
     <section
       id="Courses"
@@ -97,16 +124,18 @@ const Services = () => {
         <div className="text-center mb-12">
 
           <p className="text-sm font-semibold tracking-[3px] text-blue-400 uppercase mb-3">
-            Learn • Grow • Succeed
+            {t.tagline}
           </p>
 
           <h1 className="text-3xl md:text-4xl font-bold text-white pb-4">
-            Courses in <span className="text-blue-400">Demand</span>
+            {t.heading}{" "}
+            <span className="text-blue-400">
+              {t.highlight}
+            </span>
           </h1>
 
           <p className="text-gray-300 text-base max-w-2xl mx-auto">
-            Explore our professional courses and upgrade your skills
-            to build a successful career.
+            {t.description}
           </p>
 
           <div className="w-20 h-1 bg-blue-500 mx-auto mt-5 rounded-full"></div>
@@ -117,7 +146,6 @@ const Services = () => {
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-5 md:gap-7">
 
           {programs.map((program, index) => (
-
             <a
               key={program.title}
               href={program.link}
@@ -176,7 +204,6 @@ const Services = () => {
               </motion.div>
 
             </a>
-
           ))}
 
         </div>
@@ -185,7 +212,7 @@ const Services = () => {
         <div className="text-center mt-12">
 
           <p className="text-gray-300 text-sm">
-            Start learning today and take the next step towards your career!
+            {t.bottom}
           </p>
 
         </div>

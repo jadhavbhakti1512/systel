@@ -2,8 +2,49 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { FaPaperPlane } from "react-icons/fa";
+import { useLanguage } from "../../context/LanguageContext";
 
 export default function Contact() {
+  const { language } = useLanguage();
+  const isMarathi = language === "mr";
+
+  const content = {
+    en: {
+      subtitle: "Get In Touch",
+      heading: "Contact",
+      headingHighlight: "Us",
+      description: "Have a question? We'd love to hear from you!",
+      name: "Your Name",
+      namePlaceholder: "Enter your name",
+      email: "Your Email",
+      emailPlaceholder: "Enter your email",
+      message: "Your Message",
+      messagePlaceholder: "Write your message...",
+      sending: "Sending...",
+      button: "Send Message",
+      success: "✓ Message sent successfully!",
+      error: "✕ Failed to send message. Please try again.",
+    },
+    mr: {
+      subtitle: "आमच्याशी संपर्क साधा",
+      heading: "आमच्याशी",
+      headingHighlight: "संपर्क",
+      description: "तुम्हाला काही प्रश्न आहेत का? आम्हाला नक्की कळवा!",
+      name: "तुमचे नाव",
+      namePlaceholder: "तुमचे नाव लिहा",
+      email: "तुमचा ईमेल",
+      emailPlaceholder: "तुमचा ईमेल लिहा",
+      message: "तुमचा संदेश",
+      messagePlaceholder: "तुमचा संदेश लिहा...",
+      sending: "पाठवत आहे...",
+      button: "संदेश पाठवा",
+      success: "✓ तुमचा संदेश यशस्वीरित्या पाठवला!",
+      error: "✕ संदेश पाठवता आला नाही. कृपया पुन्हा प्रयत्न करा.",
+    },
+  };
+
+  const text = isMarathi ? content.mr : content.en;
+
   const [form, setForm] = useState({
     name: "",
     email: "",
@@ -55,21 +96,24 @@ export default function Contact() {
           className="text-center mb-7"
         >
           <p className="text-blue-400 font-semibold tracking-[3px] uppercase text-xs mb-2">
-            Get In Touch
+            {text.subtitle}
           </p>
 
           <h2 className="text-3xl font-bold text-white">
-            Contact <span className="text-blue-400">Us</span>
+            {text.heading}{" "}
+            <span className="text-blue-400">
+              {text.headingHighlight}
+            </span>
           </h2>
 
           <p className="text-gray-300 text-sm mt-3">
-            Have a question? We'd love to hear from you!
+            {text.description}
           </p>
 
           <div className="w-14 h-1 bg-blue-500 rounded-full mx-auto mt-4"></div>
         </motion.div>
 
-        {/* Small Contact Form */}
+        {/* Contact Form */}
         <motion.div
           initial={{ opacity: 0, y: 25 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -82,13 +126,13 @@ export default function Contact() {
             {/* Name */}
             <div>
               <label className="block text-gray-700 font-semibold text-sm mb-1.5">
-                Your Name
+                {text.name}
               </label>
 
               <input
                 type="text"
                 name="name"
-                placeholder="Enter your name"
+                placeholder={text.namePlaceholder}
                 value={form.name}
                 onChange={handleChange}
                 required
@@ -99,13 +143,13 @@ export default function Contact() {
             {/* Email */}
             <div>
               <label className="block text-gray-700 font-semibold text-sm mb-1.5">
-                Your Email
+                {text.email}
               </label>
 
               <input
                 type="email"
                 name="email"
-                placeholder="Enter your email"
+                placeholder={text.emailPlaceholder}
                 value={form.email}
                 onChange={handleChange}
                 required
@@ -116,12 +160,12 @@ export default function Contact() {
             {/* Message */}
             <div>
               <label className="block text-gray-700 font-semibold text-sm mb-1.5">
-                Your Message
+                {text.message}
               </label>
 
               <textarea
                 name="message"
-                placeholder="Write your message..."
+                placeholder={text.messagePlaceholder}
                 value={form.message}
                 onChange={handleChange}
                 required
@@ -137,19 +181,19 @@ export default function Contact() {
               className="w-full flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-700 disabled:opacity-60 text-white font-semibold py-3 rounded-lg text-sm transition-all duration-300"
             >
               <FaPaperPlane />
-              {status === "Sending..." ? "Sending..." : "Send Message"}
+              {status === "Sending..." ? text.sending : text.button}
             </button>
 
             {/* Status */}
             {status === "success" && (
               <p className="text-center text-green-600 text-sm">
-                ✓ Message sent successfully!
+                {text.success}
               </p>
             )}
 
             {status === "error" && (
               <p className="text-center text-red-600 text-sm">
-                ✕ Failed to send message. Please try again.
+                {text.error}
               </p>
             )}
 

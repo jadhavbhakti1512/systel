@@ -4,6 +4,7 @@ import Navbar from "../Navbar/Navbar";
 import { IoIosArrowRoundForward } from "react-icons/io";
 import HeroPng from "../../assets/hero.png";
 import { motion } from "framer-motion";
+import { useLanguage } from "../../context/LanguageContext";
 
 export const FadeUp = (delay) => {
   return {
@@ -26,6 +27,33 @@ export const FadeUp = (delay) => {
 };
 
 const Hero = () => {
+  const { language } = useLanguage();
+  const isMarathi = language === "mr";
+
+  const text = {
+    en: {
+      welcome: "Welcome to Systel Computer Centre",
+      headingStart: "Creating a",
+      headingHighlight: "Knowledge",
+      headingEnd: "Lit World",
+      description:
+        "Learn new skills, explore opportunities, and build a brighter future with quality computer education.",
+      button: "Get Started",
+    },
+
+    mr: {
+      welcome: "सिस्टेल कॉम्प्युटर सेंटरमध्ये आपले स्वागत आहे",
+      headingStart: "ज्ञानाने",
+      headingHighlight: "समृद्ध",
+      headingEnd: "जग घडवूया",
+      description:
+        "नवीन कौशल्ये शिका, विविध संधी शोधा आणि दर्जेदार संगणक शिक्षणाच्या माध्यमातून उज्ज्वल भविष्य घडवा.",
+      button: "सुरुवात करा",
+    },
+  };
+
+  const t = isMarathi ? text.mr : text.en;
+
   return (
     <section
       id="Home"
@@ -45,18 +73,19 @@ const Hero = () => {
               animate="animate"
             >
               <p className="text-blue-400 text-xl md:text-2xl font-semibold mb-4">
-                Welcome to Systel Computer Centre
+                {t.welcome}
               </p>
 
               <h1 className="text-4xl md:text-5xl xl:text-6xl font-bold leading-tight">
-                Creating a
-                <span className="text-blue-400"> Knowledge </span>
-                Lit World
+                {t.headingStart}{" "}
+                <span className="text-blue-400">
+                  {t.headingHighlight}{" "}
+                </span>
+                {t.headingEnd}
               </h1>
 
               <p className="text-gray-300 text-base md:text-lg mt-6 leading-relaxed">
-                Learn new skills, explore opportunities, and build a brighter
-                future with quality computer education.
+                {t.description}
               </p>
             </motion.div>
 
@@ -69,7 +98,7 @@ const Hero = () => {
             >
               <a href="#Courses">
                 <button className="bg-blue-600 hover:bg-blue-700 text-white px-7 py-3 rounded-lg font-semibold flex items-center gap-2 shadow-lg shadow-blue-900/30 transition-all duration-300 group">
-                  Get Started
+                  {t.button}
 
                   <IoIosArrowRoundForward className="text-2xl group-hover:translate-x-2 group-hover:-rotate-45 transition-all duration-300" />
                 </button>
