@@ -1,6 +1,7 @@
 
 import React from "react";
 import { motion } from "framer-motion";
+import { FaArrowUpRightFromSquare, FaGraduationCap } from "react-icons/fa6";
 import { useLanguage } from "../../context/LanguageContext";
 
 import MSCIT from "../../assets/MSCIT.png";
@@ -73,8 +74,11 @@ const programs = [
   },
 ];
 
-const SlideLeft = (delay) => ({
-  initial: { opacity: 0, y: 35 },
+const SlideUp = (delay) => ({
+  initial: {
+    opacity: 0,
+    y: 30,
+  },
   animate: {
     opacity: 1,
     y: 0,
@@ -88,17 +92,18 @@ const SlideLeft = (delay) => ({
 
 const Services = () => {
   const { language } = useLanguage();
-  const isMarathi = language === "mr";
+  const isMarathi = language === "mr" || language === "Marathi";
 
   const text = {
     en: {
-      tagline: "Learn • Grow • Succeed",
+      tagline: "LEARN • GROW • SUCCEED",
       heading: "Courses in",
       highlight: "Demand",
       description:
         "Explore our professional courses and upgrade your skills to build a successful career.",
       bottom:
         "Start learning today and take the next step towards your career!",
+      explore: "Explore Course",
     },
     mr: {
       tagline: "शिका • प्रगती करा • यशस्वी व्हा",
@@ -108,6 +113,7 @@ const Services = () => {
         "आमचे व्यावसायिक अभ्यासक्रम शिका आणि तुमची कौशल्ये विकसित करून यशस्वी करिअर घडवा.",
       bottom:
         "आजच शिकायला सुरुवात करा आणि तुमच्या करिअरच्या दिशेने पुढचे पाऊल टाका!",
+      explore: "अभ्यासक्रम पाहा",
     },
   };
 
@@ -116,106 +122,112 @@ const Services = () => {
   return (
     <section
       id="Courses"
-      className="bg-gradient-to-br from-[#101c35] via-[#172b4d] to-[#101c35] overflow-hidden"
+      className="relative bg-[#101c35] text-white py-16 md:py-20 overflow-hidden"
     >
-      <div className="container mx-auto px-4 py-16">
+      {/* Background Effects */}
+      <div className="absolute top-20 left-0 w-72 h-72 bg-blue-500/10 rounded-full blur-[120px] pointer-events-none" />
+      <div className="absolute bottom-0 right-0 w-72 h-72 bg-cyan-500/10 rounded-full blur-[120px] pointer-events-none" />
+
+      <div className="container relative z-10 mx-auto px-4 sm:px-6">
 
         {/* Section Heading */}
-        <div className="text-center mb-12">
+        <motion.div
+          initial={{ opacity: 0, y: 25 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+          className="text-center mb-10 md:mb-12"
+        >
+          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-blue-500/10 border border-blue-400/20 mb-4">
+            <FaGraduationCap className="text-cyan-400 text-sm" />
 
-          <p className="text-sm font-semibold tracking-[3px] text-blue-400 uppercase mb-3">
-            {t.tagline}
-          </p>
+            <p className="text-cyan-300 text-xs font-bold tracking-[2px] uppercase">
+              {t.tagline}
+            </p>
+          </div>
 
-          <h1 className="text-3xl md:text-4xl font-bold text-white pb-4">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-white">
             {t.heading}{" "}
-            <span className="text-blue-400">
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-cyan-300">
               {t.highlight}
             </span>
           </h1>
 
-          <p className="text-gray-300 text-base max-w-2xl mx-auto">
+          <p className="text-gray-400 text-sm sm:text-base max-w-2xl mx-auto mt-4 leading-relaxed">
             {t.description}
           </p>
 
-          <div className="w-20 h-1 bg-blue-500 mx-auto mt-5 rounded-full"></div>
-
-        </div>
+          <div className="w-16 h-1 bg-gradient-to-r from-blue-500 to-cyan-400 rounded-full mx-auto mt-5" />
+        </motion.div>
 
         {/* Course Cards */}
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-5 md:gap-7">
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4 sm:gap-5 lg:gap-6">
 
           {programs.map((program, index) => (
-            <a
+            <motion.a
               key={program.title}
               href={program.link}
               target="_blank"
               rel="noopener noreferrer"
-              className="block h-full"
+              variants={SlideUp(index * 0.05)}
+              initial="initial"
+              whileInView="animate"
+              viewport={{ once: true }}
+              whileHover={{ y: -7 }}
+              className="group relative block rounded-2xl p-[1px] bg-gradient-to-br from-white/15 to-white/5 hover:from-blue-400/70 hover:to-cyan-400/70 transition-all duration-300"
             >
+              <div className="relative bg-[#172944] rounded-2xl p-3 sm:p-4 h-full min-h-[215px] sm:min-h-[235px] flex flex-col overflow-hidden">
 
-              <motion.div
-                variants={SlideLeft(index * 0.06)}
-                initial="initial"
-                whileInView="animate"
-                viewport={{ once: true }}
-                className="group bg-white border border-white/10 rounded-2xl
-                flex flex-col items-center text-center
-                h-[255px] w-full p-4
-                shadow-lg shadow-black/20
-                hover:shadow-2xl hover:shadow-blue-950/40
-                hover:-translate-y-2
-                transition-all duration-300"
-              >
+                {/* Card Glow */}
+                <div className="absolute top-0 right-0 w-24 h-24 bg-blue-500/10 rounded-full blur-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
 
                 {/* Image Area */}
-                <div
-                  className="w-full h-[155px] flex items-center justify-center
-                  bg-gradient-to-br from-[#eaf2ff] to-[#dbeafe]
-                  rounded-xl mb-4 overflow-hidden
-                  border border-blue-100
-                  group-hover:from-blue-100 group-hover:to-sky-100
-                  transition-all duration-300"
-                >
+                <div className="relative w-full h-[135px] sm:h-[150px] flex items-center justify-center bg-gradient-to-br from-[#edf4ff] to-[#dceaff] rounded-xl overflow-hidden border border-blue-100/50">
 
                   <img
                     src={program.image}
                     alt={program.title}
                     loading="lazy"
-                    className="w-full h-full object-contain p-3
-                    group-hover:scale-105 transition-transform duration-500"
+                    className="w-full h-full object-contain p-3 group-hover:scale-110 transition-transform duration-500"
                   />
 
+                  {/* Hover Icon */}
+                  <div className="absolute top-2 right-2 w-7 h-7 rounded-lg bg-white/90 text-blue-600 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300">
+                    <FaArrowUpRightFromSquare className="text-xs" />
+                  </div>
                 </div>
 
                 {/* Course Title */}
-                <div className="flex-1 flex items-center justify-center w-full px-1">
+                <div className="relative flex-1 flex items-center justify-between gap-2 pt-3 px-1">
 
-                  <h2
-                    className="text-sm md:text-base font-bold
-                    text-[#263957] leading-5 text-center
-                    group-hover:text-blue-600 transition-colors duration-300"
-                  >
+                  <h2 className="text-sm sm:text-base font-bold text-white leading-snug group-hover:text-cyan-300 transition-colors duration-300">
                     {program.title}
                   </h2>
 
+                  <span className="text-cyan-400 text-lg opacity-60 group-hover:opacity-100 group-hover:translate-x-1 transition-all duration-300">
+                    →
+                  </span>
+
                 </div>
 
-              </motion.div>
-
-            </a>
+              </div>
+            </motion.a>
           ))}
 
         </div>
 
         {/* Bottom Text */}
-        <div className="text-center mt-12">
-
-          <p className="text-gray-300 text-sm">
+        <motion.div
+          initial={{ opacity: 0, y: 15 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5 }}
+          className="text-center mt-10 md:mt-12"
+        >
+          <p className="text-gray-400 text-xs sm:text-sm">
             {t.bottom}
           </p>
-
-        </div>
+        </motion.div>
 
       </div>
     </section>

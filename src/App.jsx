@@ -1,6 +1,7 @@
+
 import Navbar from "./component/Navbar/Navbar";
 import Hero from "./component/Hero/Hero";
-import { Analytics } from '@vercel/analytics/react';
+import { Analytics } from "@vercel/analytics/react";
 import Banner from "./component/Banner/Banner";
 import Services from "./component/Services/Services";
 import Footer from "./component/Footer/Footer";
@@ -9,12 +10,14 @@ import Team1 from "./component/Team/Team1";
 import Contact from "./component/contact/contact";
 import Gallery from "./component/Gallery/Gallery";
 import Address from "./component/Address/AddressSection";
+import Chatbot from "./component/Chatbot/Chatbot";
 
 const App = () => {
   return (
     <main className="overflow-x-hidden bg-white text-dark">
       <Analytics />
       <Navbar />
+
       <div className="pt-24">
         <Hero />
         <Services />
@@ -22,10 +25,13 @@ const App = () => {
         <Banner2 />
         <Team1 />
         <Gallery />
-        <Contact /> 
+        <Contact />
         <Address />
         <Footer />
       </div>
+
+      {/* Floating Chatbot */}
+      <Chatbot />
     </main>
   );
 };
