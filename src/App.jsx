@@ -11,6 +11,7 @@ import Contact from "./component/contact/contact";
 import Gallery from "./component/Gallery/Gallery";
 import Address from "./component/Address/AddressSection";
 import Chatbot from "./component/Chatbot/Chatbot";
+import VideoSection from "./component/VideoSection/VideoSection";
 
 const App = () => {
   return (
@@ -24,6 +25,7 @@ const App = () => {
         <Banner />
         <Banner2 />
         <Team1 />
+        <VideoSection />
         <Gallery />
         <Contact />
         <Address />

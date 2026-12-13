@@ -1,16 +1,21 @@
 
 import React from "react";
 import { motion } from "framer-motion";
-import {
-  FaImages,
-  FaArrowRight,
-} from "react-icons/fa";
+import { FaImages } from "react-icons/fa";
 
 import g1 from "../../assets/g1.jpeg";
 import g2 from "../../assets/g2.jpeg";
 import g3 from "../../assets/g3.jpeg";
 import g4 from "../../assets/g4.jpeg";
 import g5 from "../../assets/g5.jpeg";
+import g6 from "../../assets/g6.jpeg";
+import g7 from "../../assets/g7.jpeg";
+import g8 from "../../assets/g8.jpeg";
+import g9 from "../../assets/g9.jpeg";
+import g10 from "../../assets/g10.jpeg";
+import g11 from "../../assets/g11.jpeg";
+import g12 from "../../assets/g12.jpeg";
+import g13 from "../../assets/g13.jpeg";
 
 import { useLanguage } from "../../context/LanguageContext";
 
@@ -26,31 +31,19 @@ const Gallery = () => {
       description:
         "A glimpse of our journey, achievements, teamwork and memorable moments.",
       images: [
-        {
-          title: "Achievement Award",
-          desc: "Honored for achieving the highest number of admissions.",
-          number: "01",
-        },
-        {
-          title: "Collaboration Award",
-          desc: "Recognized for outstanding teamwork and partnership.",
-          number: "02",
-        },
-        {
-          title: "Office Pride",
-          desc: "Celebrating our spirit under the Indian flag.",
-          number: "03",
-        },
-        {
-          title: "Innovative Projects",
-          desc: "Delivering creative and impactful solutions.",
-          number: "04",
-        },
-        {
-          title: "Team Events",
-          desc: "Building stronger bonds through fun and collaboration.",
-          number: "05",
-        },
+        { title: "Achievement Award", desc: "Honored for achieving the highest number of admissions.", number: "01" },
+        { title: "Collaboration Award", desc: "Recognized for outstanding teamwork and partnership.", number: "02" },
+        { title: "Office Pride", desc: "Celebrating our spirit under the Indian flag.", number: "03" },
+        { title: "Innovative Projects", desc: "Delivering creative and impactful solutions.", number: "04" },
+        { title: "Team Events", desc: "Building stronger bonds through fun and collaboration.", number: "05" },
+        { title: "Student Achievements", desc: "Celebrating the success and progress of our students.", number: "06" },
+        { title: "Learning Moments", desc: "Creating opportunities through computer education.", number: "07" },
+        { title: "Special Memories", desc: "Capturing some wonderful moments at Systel.", number: "08" },
+        { title: "Our Team", desc: "Together, we learn, grow and achieve more.", number: "09" },
+        { title: "Annual Celebrations", desc: "Making every occasion memorable.", number: "10" },
+        { title: "Training Sessions", desc: "Helping students build practical computer skills.", number: "11" },
+        { title: "Proud Moments", desc: "A journey filled with dedication and achievements.", number: "12" },
+        { title: "Together We Grow", desc: "Moving forward with learning and teamwork.", number: "13" },
       ],
     },
 
@@ -61,31 +54,19 @@ const Gallery = () => {
       description:
         "आमचा प्रवास, यश, टीमवर्क आणि आठवणींमधील काही खास क्षण.",
       images: [
-        {
-          title: "उत्कृष्ट कामगिरी पुरस्कार",
-          desc: "सर्वाधिक प्रवेश मिळवल्याबद्दल मिळालेला सन्मान.",
-          number: "०१",
-        },
-        {
-          title: "सहकार्य पुरस्कार",
-          desc: "उत्कृष्ट टीमवर्क आणि सहकार्याबद्दल मिळालेली ओळख.",
-          number: "०२",
-        },
-        {
-          title: "आमच्या कार्यालयाचा अभिमान",
-          desc: "भारतीय ध्वजाखाली अभिमानाने साजरा केलेला क्षण.",
-          number: "०३",
-        },
-        {
-          title: "नाविन्यपूर्ण प्रकल्प",
-          desc: "सर्जनशील आणि प्रभावी उपाय सादर करताना.",
-          number: "०४",
-        },
-        {
-          title: "टीममधील कार्यक्रम",
-          desc: "आनंद आणि सहकार्यातून नाती अधिक दृढ करताना.",
-          number: "०५",
-        },
+        { title: "उत्कृष्ट कामगिरी पुरस्कार", desc: "सर्वाधिक प्रवेश मिळवल्याबद्दल मिळालेला सन्मान.", number: "०१" },
+        { title: "सहकार्य पुरस्कार", desc: "उत्कृष्ट टीमवर्क आणि सहकार्याबद्दल मिळालेली ओळख.", number: "०२" },
+        { title: "आमच्या कार्यालयाचा अभिमान", desc: "भारतीय ध्वजाखाली अभिमानाने साजरा केलेला क्षण.", number: "०३" },
+        { title: "नाविन्यपूर्ण प्रकल्प", desc: "सर्जनशील आणि प्रभावी उपाय सादर करताना.", number: "०४" },
+        { title: "टीममधील कार्यक्रम", desc: "आनंद आणि सहकार्यातून नाती अधिक दृढ करताना.", number: "०५" },
+        { title: "विद्यार्थ्यांचे यश", desc: "विद्यार्थ्यांच्या प्रगतीचा आणि यशाचा आनंद.", number: "०६" },
+        { title: "शिकण्याचे क्षण", desc: "संगणक शिक्षणातून नव्या संधी निर्माण करताना.", number: "०७" },
+        { title: "विशेष आठवणी", desc: "सिस्टेलमधील काही सुंदर क्षण.", number: "०८" },
+        { title: "आमची टीम", desc: "एकत्र शिकत, वाढत आणि यश मिळवत.", number: "०९" },
+        { title: "वार्षिक सोहळे", desc: "प्रत्येक प्रसंग आठवणीत जपताना.", number: "१०" },
+        { title: "प्रशिक्षण सत्रे", desc: "विद्यार्थ्यांना संगणक कौशल्ये शिकवताना.", number: "११" },
+        { title: "अभिमानाचे क्षण", desc: "समर्पण आणि यशाने भरलेला प्रवास.", number: "१२" },
+        { title: "एकत्रित प्रगती", desc: "शिक्षण आणि टीमवर्कसह पुढे वाटचाल.", number: "१३" },
       ],
     },
   };
@@ -93,15 +74,12 @@ const Gallery = () => {
   const text = isMarathi ? content.mr : content.en;
 
   const images = [
-    { src: g1 },
-    { src: g2 },
-    { src: g3 },
-    { src: g4 },
-    { src: g5 },
+    g1, g2, g3, g4, g5, g6, g7,
+    g8, g9, g10, g11, g12, g13,
   ];
 
-  const galleryImages = images.map((img, index) => ({
-    ...img,
+  const galleryImages = images.map((src, index) => ({
+    src,
     ...text.images[index],
   }));
 
@@ -157,7 +135,6 @@ const Gallery = () => {
                 key={index}
                 className="gallery-card relative w-[290px] sm:w-[340px] md:w-[370px] h-[230px] sm:h-[250px] md:h-[265px] flex-shrink-0 rounded-2xl overflow-hidden border border-white/10 bg-[#172944] shadow-xl shadow-black/20 group"
               >
-
                 {/* Image */}
                 <img
                   src={img.src}
@@ -181,7 +158,6 @@ const Gallery = () => {
 
                 {/* Text */}
                 <div className="absolute bottom-0 left-0 right-0 p-5 transition-transform duration-500 group-hover:-translate-y-1">
-
                   <h3 className="text-white text-lg sm:text-xl font-bold mb-1.5">
                     {img.title}
                   </h3>
@@ -189,7 +165,6 @@ const Gallery = () => {
                   <p className="text-gray-300 text-xs sm:text-sm leading-relaxed line-clamp-2">
                     {img.desc}
                   </p>
-
                 </div>
               </motion.div>
             ))}
@@ -203,7 +178,6 @@ const Gallery = () => {
           <span>
             {isMarathi ? "आमच्या प्रवासातील खास क्षण" : "A JOURNEY OF MEMORIES"}
           </span>
-          
           <span className="w-7 h-px bg-blue-500/50" />
         </div>
 
@@ -222,7 +196,7 @@ const Gallery = () => {
 
         .gallery-track {
           width: max-content;
-          animation: galleryScroll 35s linear infinite;
+          animation: galleryScroll 55s linear infinite;
         }
 
         .gallery-track:hover {
